@@ -83,3 +83,59 @@ public:
 		return frequency[index];
 	}
 };
+
+
+	struct Node
+	{
+		unsigned char character; // make sure all positive
+		int frequency;
+
+		Node* left;
+		Node* right;
+
+		bool active; // make sure no combined again
+
+		Node(unsigned char ch, int freq) // Node constructor
+		{
+			character = ch;
+			frequency = freq;
+
+			left = NULL;
+			right = NULL;
+
+			active = true; // Can be combined
+		}
+	};
+
+
+	class HuffmanTree
+	{
+	private:
+		Node* root;
+		Node* nodes[511]; // leaf + parent = 511 leaf= 256 and parent= 255
+		int nodeCount; 
+	
+
+		void DeleteTree(Node* current) // free the heap after allocation using recursion
+		{
+			if (current == NULL)
+				return;
+
+			DeleteTree(current->left);
+			DeleteTree(current->right);
+			delete current; // delete root
+		}
+
+	public:
+		HuffmanTree() // Constructor
+		{
+			root = NULL;
+			nodeCount = 0;
+
+			for (int i = 0;i < 511; i++)
+			{
+				nodes[i] = NULL;
+			}
+		}
+	};
+	
