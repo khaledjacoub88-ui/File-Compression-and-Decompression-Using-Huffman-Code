@@ -49,4 +49,37 @@ public:
 		input.close();
 		return 1;
 	}
+
+	void BuildFrequencyTable() // Display the frequency table
+	{
+		cout << "Charchter , Frequency"; // print the table headings
+
+		for (int i = 0; i < 256; i++) // loop for all posible bytes
+		{
+			if (frequency[i] > 0) // check if this byte appeared in the file
+			{
+				if (isprint(i)) // check if the byte can be printable or not 
+					cout << static_cast<char>(i); // print char
+				else
+					cout << "ASCII" << i; // print numerical value 
+
+				cout << "\t\t" << frequency[i] << endl; // will always print how many times byte appears
+			}
+		}
+
+		cout << "Total bytes: " << totalBytes << endl; // print total number of bytes
+	}
+
+	long long GetTotalBytes() // to access the the total bytes in the private class
+	{
+		return totalBytes;
+	}
+
+	int GetFrequency(int index) // to access the frequency in the private class
+	{
+		if (index < 0 || index >= 256) // check if file is outside the range or not
+			return -1;
+
+		return frequency[index];
+	}
 };
