@@ -1,8 +1,28 @@
-#include<stdio.h>
-int main()
+#include<iostream>//for input and output
+#include<fstream>//for openning and reading files
+#include<iomanip>//for foramatting output
+#include<cctype>//checking if character is printabe
+#include<string>//working with filenames
+
+using namespace std;
+
+class FrequencyTable 
 {
-	printf("Hello");
-	printf("nofkekd");
-	printf("hi");	
-	return 0;
-}
+private:
+	int frequency[256];
+	long long totalBytes;
+public:
+	FrequencyTable() 
+	{
+		totalBytes = 0;
+		ClearFrequencyTable();
+	}
+	void ClearFrequencyTable()
+	{
+		for (int i = 0;i < 256;i++)
+		{
+			frequency[i] = 0;
+		}
+		totalBytes = 0;
+	}
+};
