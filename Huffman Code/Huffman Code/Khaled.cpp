@@ -12,10 +12,10 @@ private:
 	int frequency[256];
 	long long totalBytes;
 public:
-	FrequencyTable() 
+	FrequencyTable() //Constructor
 	{
 		totalBytes = 0;
-		ClearFrequencyTable();
+		ClearFrequencyTable();//Calling Function
 	}
 	void ClearFrequencyTable()
 	{
