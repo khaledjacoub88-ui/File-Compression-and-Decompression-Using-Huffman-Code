@@ -25,4 +25,28 @@ public:
 		}
 		totalBytes = 0;
 	}
+
+	int ReadFile(string filename)
+	{
+		ifstream input(filename, ios::binary);//openning the file in binary mode
+		if (!input.is_open())//if file couldn't be openned
+			return -1;
+
+		ClearFrequencyTable();//Calling this func. to clear the freq table
+
+		char ch;
+		while (input.get(ch))//while getting values
+		{
+			unsigned char value = static_cast<unsigned char>(ch);
+			frequency[value]++;
+			totalBytes++;
+		}
+		if (input.bad())//if there is a file error
+		{
+			input.close();
+			return -2;
+		}
+		input.close();
+		return 1;
+	}
 };
