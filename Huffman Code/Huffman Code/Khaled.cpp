@@ -173,4 +173,49 @@ public:
 				}
 			}
 		}
+
+		void BuildTree(FrequencyTable& table)
+		{
+			CreateLeafNode(table);
+			int activeCount = nodeCount;
+
+			while(activeCount>1) // to combine every two childern until the parent which is 1
+			{
+				int first, second;
+				
+				FindTwoSmallest(first, second);
+
+				Node* parent = new Node(0, nodes[first]->frequency + nodes[second]->frequency);
+
+				parent->left = nodes[first]; //B
+				parent->right = nodes[second]; //N
+				
+				// to not combine them again
+				nodes[first]->active = false; 
+				nodes[second]->active = false;
+
+				nodes[nodeCount] = parent; // last nodeCount= parent
+				nodeCount++;
+				activeCount--; // the active count becomes parent and one combined root
+			}
+
+			for (int i = 0; i < nodeCount; i++)
+			{
+				if (nodes[i]->active == true)
+				{
+					root = nodes[i]; // last root which is parent 
+					break; // to get from the code after we know the parent
+				}
+			}
+		}
+
+		Node* GetRoot()
+		{
+			return root;
+		}
+
+		~HuffmanTree() // Destructor that is called after the main ends and object is destroyed
+		{
+			DeleteTree(root);
+		}
 	};
