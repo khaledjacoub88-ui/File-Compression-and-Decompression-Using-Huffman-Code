@@ -151,4 +151,26 @@ public:
 				}
 			}
 		}
+
+		void FindTwoSmallest(int& first, int& second)//function to get two nodes with smallest frequencies.
+		{
+			//initiallising first and second smallest values.
+			first = -1;
+			second = -1;
+
+			for (int i = 0;i < nodeCount;i++)//loop through the array
+			{
+				if (nodes[i]->active == false)//if this node has been combined before.
+					continue;//skip
+				if (first == -1 || nodes[i]->frequency < nodes[first]->frequency)//have we selected the 1st node? and is the current node's freq. < 1st node's freq?
+				{
+					second = first;
+					first = i;
+				}
+				else if (second == -1 || nodes[i]->frequency < nodes[second]->frequency)//have we selected the 2nd node? and is the current node's freq. < 2nd node's freq?
+				{
+					second = i;
+				}
+			}
+		}
 	};
