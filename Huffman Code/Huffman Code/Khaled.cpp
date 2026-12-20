@@ -137,5 +137,18 @@ public:
 				nodes[i] = NULL;
 			}
 		}
+
+		void CreateLeafNode(FrequencyTable& table) //create a leaf node for evey counter appear in file
+		{
+			for (int i = 0;i < 256;i++)
+			{
+				int freq = table.GetFrequency(i);//it asks how many times does the character appear ar index
+			
+				if (freq > 0)
+				{
+					nodes[nodeCount] = new Node(static_cast<unsigned char>(i), freq);//creating node for every character
+					nodeCount++;
+				}
+			}
+		}
 	};
-	
