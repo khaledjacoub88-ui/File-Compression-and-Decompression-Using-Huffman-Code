@@ -287,3 +287,37 @@ public:
 			}
 		}
 	};
+
+	class FileCompressor
+	{
+	private:
+		HuffmanCodes huffmanCodes;
+
+	public:
+		//Constructor
+		FileCompressor(HuffmanCodes codes)
+		{
+			huffmanCodes = codes;
+		}
+
+		bool SaveCodingInformation(string codFilename, long long totalBytes) //Save file as .cod to use it in the decompressor
+		{
+			ofstream codFile(codFilename, ios::binary);
+
+			if (!codFile.is_open())
+				return false;
+			codFile << totalBytes << endl;
+
+			for (int i = 0;i < 256;i++)
+			{
+				string code = huffmanCodes.GetCode(static_cast<unsigned char>(i));
+
+				if (code != "")
+				{
+					codFile << i << " " << code << endl;
+				}
+			}
+			codFile.close();
+			return true;
+		}
+	};
