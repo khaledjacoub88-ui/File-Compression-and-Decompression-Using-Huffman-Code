@@ -413,3 +413,22 @@ public:
 			return true;
 		}	
 	};
+
+
+	struct DecodingNode
+	{
+		unsigned char character;
+
+		bool isLeaf;
+
+		DecodingNode* left;
+		DecodingNode* right;
+
+		DecodingNode()
+		{
+			character = 0;
+			isLeaf = false;
+			left = NULL;
+			right = NULL;
+		}
+	};
