@@ -321,5 +321,93 @@ public:
 			return true;
 		}
 
+		//writing compressed data
+		bool WriteCompressedData(string inputFilename, string outputFilename)
+		{
+			ifstream input(inputFilename, ios::binary);//read the original file
+			ofstream output(outputFilename, ios::binary);//write the compressed file
+			
+				if (!input.is_open() || !output.is_open())//if input and output files failed to be openned
+				{
+					cout << "Error openning files." << endl;//error message
+					return false;
+				}
 
+			unsigned char byte = 0;
+			int bitCount = 0;
+			char ch;
+
+			while (input.get(ch))//while getting characters
+			{
+				unsigned char character = static_cast<unsigned char>(ch);
+				string code = huffmanCodes.GetCode(character);
+
+				if (code == "")//if there is no code
+				{
+					input.close();//close input file
+					output.close();//close output file
+					return false;
+				}
+				for (int i = 0; i < code.length(); i++)//loop through the huffman code
+				{
+					byte = byte << 1;//shift bits left
+
+					if (code[i] == '1')//if current bit is 1
+						byte = byte | 1;//we add 1 to the last bit added (0), else leave it 0
+
+					bitCount++;//increase number of bits collected
+
+					if (bitCount == 8)//once we have 8 bits
+					{
+						output.put(static_cast<char>(byte));//write the byte into the compressed file
+
+						byte = 0;//reset byte to 0
+						bitCount = 0;//reset bitCount to 0
+					}
+				}
+			}
+			//checking if bytes is less than 8
+			if (bitCount > 0)
+			{
+				byte = byte << (8 - bitCount);//add the remaining bits to complete the byte
+				output.put(static_cast<char>(byte));//output
+			}
+
+			bool success;
+			if (!input.bad() && output.good())//if input and output with no errors
+			{
+				success = true;
+			}
+			else
+			{
+				success = false;
+			}
+			
+			input.close();//close input file
+			output.close();//close output file
+
+			return success;
+		}
+
+		// Main compression functions
+		bool CompressFile(string inputFilename, string compressedFilename, string codFilename, long long totalBytes)
+		{
+			cout << "\nStarting compression" << endl;
+
+			if (!SaveCodingInformation(codFilename, totalBytes))
+			{
+				cout << "Error saving coding information" << endl;
+				return false;
+			}
+
+			if (!WriteCompressedData(inputFilename, compressedFilename))
+			{
+				cout << "Error writing compressed file" << endl;
+				return false;
+			}
+
+			cout << "Compressed completed successfully!" << endl;
+
+			return true;
+		}
 	};
