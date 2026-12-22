@@ -219,3 +219,26 @@ public:
 			DeleteTree(root);
 		}
 	};
+
+	class HuffmanCodes
+	{
+	private:
+		string codes[256];
+
+		void GenerateCodesRecursive(Node* current, string code)//generate binary code to every char. move left -> 0, move right -> 1.
+		{
+			if (current == NULL)//if current node is empty
+				return;
+
+			if (current->left == NULL && current->right == NULL)
+			{
+				if (code == "")
+					code = "0";
+
+				codes[current->character] = code;
+				return;
+			}
+			GenerateCodesRecursive(current->left, code + "0");
+			GenerateCodesRecursive(current->right, code + "1");
+		}
+	};
