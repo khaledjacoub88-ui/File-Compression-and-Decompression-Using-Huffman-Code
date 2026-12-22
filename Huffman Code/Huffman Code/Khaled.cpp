@@ -472,4 +472,74 @@ public:
 
 			delete node;
 		}
+
+		//Function to Load Huffman Coding info. from .cod file and build the decoding tree
+		bool LoadCodingInformation(string codFilename)
+		{
+
+			ifstream codFile(codFilename);//Open .cod file
+
+			if (!codFile.is_open())//if file is not openned
+			{
+				cout << "Error while openning .cod file" << endl;
+				return false;
+			}
+
+			//Clear previous information
+			for (int i = 0; i < 256;i++)
+			{
+				codes[i] = "";
+			}
+			totalBytes = 0;
+
+			//Reading Original file size
+			if(!(codFile >> totalBytes) || totalBytes < 0)
+			{
+				codFile.close();
+				return false;
+			}
+
+			//Read characcter numbers and Huffman Codes
+			int characterNumber;
+			string code;
+
+			while (codFile >> characterNumber >> code)
+			{
+				//checking if charcter number is valid
+				if (characterNumber < 0 || characterNumber > 255)
+				{
+					codFile.close();
+					return false;
+				}
+
+				//checking if character already has a code
+				if (codes[characterNumber] != "")
+				{
+					codFile.close();
+					return false;
+				}
+
+				//cheacking that code contains only 0 and 1
+				for (int i = 0;i < code.length();i++)
+				{
+					if (code[i] != '0' && code[i] != '1')
+					{
+						codeFile.close();
+						return false;
+					}
+				}
+
+				//store the Huffman Code
+				bool success = codFile.eof();//success = true if the end of file reached
+
+				codFile.close();
+
+				if (!success)
+					return false;
+
+				//Build the Decoding tree
+				return BuildDecodingTree();
+			}
+		}
+
 	};
