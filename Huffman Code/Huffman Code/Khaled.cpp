@@ -396,13 +396,13 @@ public:
 
 			if (!SaveCodingInformation(codFilename, totalBytes))
 			{
-				cout << "Error saving coding information" << endl;
+				cout << "Error saving coding information!" << endl;
 				return false;
 			}
 
 			if (!WriteCompressedData(inputFilename, compressedFilename))
 			{
-				cout << "Error writing compressed file" << endl;
+				cout << "Error writing compressed file!" << endl;
 				return false;
 			}
 
