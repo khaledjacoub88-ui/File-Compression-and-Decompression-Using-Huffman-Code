@@ -1,7 +1,7 @@
 #include<iostream>//for input and output
 #include<fstream>//for openning and reading files
 #include<iomanip>//for foramatting output
-#include<cctype>//checking if character is printabe
+#include<cctype>//checking if character is printable
 #include<string>//working with filenames
 
 using namespace std;
