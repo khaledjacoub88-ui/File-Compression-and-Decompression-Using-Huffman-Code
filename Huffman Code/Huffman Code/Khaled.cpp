@@ -388,4 +388,26 @@ public:
 
 			return success;
 		}
+
+		// Main compression functions
+		bool CompressFile(string inputFilename, string compressedFilename, string codFilename, long long totalBytes)
+		{
+			cout << "\nStarting compression" << endl;
+
+			if (!SaveCodingInformation(codFilename, totalBytes))
+			{
+				cout << "Error saving coding information" << endl;
+				return false;
+			}
+
+			if (!WriteCompressedData(inputFilename, compressedFilename))
+			{
+				cout << "Error writing compressed file" << endl;
+				return false;
+			}
+
+			cout << "Compressed completed successfully!" << endl;
+
+			return true;
+		}
 	};
