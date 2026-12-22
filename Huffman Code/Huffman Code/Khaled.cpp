@@ -432,3 +432,44 @@ public:
 			right = NULL;
 		}
 	};
+
+	//Decompression
+	class FileDecompressor
+	{
+
+
+	private:
+
+		DecodingNode* root;
+		string codes[256];
+		long long totalBytes;
+
+
+	public:
+		//Constructor
+		FileDecompressor()
+		{
+			root == NULL;
+			totalBytes = 0;
+
+			for (int i = 0; i < 256;i++)
+			{
+				codes[i] = "";
+			}
+		}
+		//Destructor
+		~FileDecompressor()
+		{
+			DeleteTree(root);
+		}
+		
+		void DeleteTree(DecodingNode* node)//Function to Delete the entire Tree
+		{
+			if (node == NULL)
+				return;
+			DeleteTree(node->left);
+			DeleteTree(node->right);
+
+			delete node;
+		}
+	};
