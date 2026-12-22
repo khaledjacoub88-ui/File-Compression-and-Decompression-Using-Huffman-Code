@@ -251,9 +251,17 @@ public:
 			}
 		}
 
-		void GenerateCodes(HuffmanTree& tree)//This function will be used in main to generate all Huffman Codes
+		void GenerateCodes(Node* root)//This function will be used in main to generate all Huffman Codes
 		{
-			Node* root = tree.GetRoot(); //getting root of our huffman tree
-			GenerateCodesRecursive(root, "");//Calling the recursive func. we made to generate the huffman codes
+			if (root == NULL) //if there is no root
+				return;
+
+			if (root->left == NULL && root->right == NULL)//if there is a root (only 1 character exists)
+			{
+				codes[root->character] = "0";//Assign the only character in the tree to code "0"
+				return;
+			}
+
+			GenerateCodesRecursive(root, "");//calling the func. we made to generate huffman codes.
 		}
 	};
