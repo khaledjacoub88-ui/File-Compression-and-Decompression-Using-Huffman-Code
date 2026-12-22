@@ -241,4 +241,19 @@ public:
 			GenerateCodesRecursive(current->left, code + "0");
 			GenerateCodesRecursive(current->right, code + "1");
 		}
+
+	public:
+		HuffmanCodes() //Constructor
+		{
+			for (int i = 0; i < 256;i++)
+			{
+				codes[i] = "";
+			}
+		}
+
+		void GenerateCodes(HuffmanTree& tree)//This function will be used in main to generate all Huffman Codes
+		{
+			Node* root = tree.GetRoot(); //getting root of our huffman tree
+			GenerateCodesRecursive(root, "");//Calling the recursive func. we made to generate the huffman codes
+		}
 	};
