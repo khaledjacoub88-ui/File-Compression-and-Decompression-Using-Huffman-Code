@@ -524,7 +524,7 @@ public:
 				{
 					if (code[i] != '0' && code[i] != '1')
 					{
-						codeFile.close();
+						codFile.close();
 						return false;
 					}
 				}
