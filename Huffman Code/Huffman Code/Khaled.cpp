@@ -241,4 +241,5 @@ public:
 			GenerateCodesRecursive(current->left, code + "0");
 			GenerateCodesRecursive(current->right, code + "1");
 		}
+
 	};
