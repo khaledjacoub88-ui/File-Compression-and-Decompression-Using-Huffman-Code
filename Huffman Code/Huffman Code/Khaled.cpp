@@ -50,7 +50,7 @@ public:
 		return 1;
 	}
 
-	void BuildFrequencyTable() // Display the frequency table
+	void DisplayFrequencyTable() const // Display the frequency table
 	{
 		cout << "Charchter , Frequency"; // print the table headings
 
@@ -61,7 +61,7 @@ public:
 				if (isprint(i)) // check if the byte can be printable or not 
 					cout << static_cast<char>(i); // print char
 				else
-					cout << "ASCII" << i; // print numerical value 
+					cout << "ASCII " << i; // print numerical value 
 
 				cout << "\t\t" << frequency[i] << endl; // will always print how many times byte appears
 			}
@@ -184,6 +184,8 @@ public:
 				int first, second;
 				
 				FindTwoSmallest(first, second);
+				if (first == -1 || second == -1)
+					return;
 
 				Node* parent = new Node(0, nodes[first]->frequency + nodes[second]->frequency);
 
@@ -396,18 +398,18 @@ public:
 
 			if (!SaveCodingInformation(codFilename, totalBytes))
 			{
-				cout << "Error saving coding information" << endl;
+				cout << "Error saving coding information!" << endl;
 				return false;
 			}
 
 			if (!WriteCompressedData(inputFilename, compressedFilename))
 			{
-				cout << "Error writing compressed file" << endl;
+				cout << "Error writing compressed file!" << endl;
 				return false;
 			}
 
 			cout << "Compressed completed successfully!" << endl;
 
 			return true;
-		}
+		}	
 	};
