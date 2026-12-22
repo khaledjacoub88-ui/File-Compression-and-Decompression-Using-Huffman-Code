@@ -242,4 +242,48 @@ public:
 			GenerateCodesRecursive(current->right, code + "1");
 		}
 
+	public:
+		HuffmanCodes() //Constructor
+		{
+			for (int i = 0; i < 256;i++)
+			{
+				codes[i] = "";
+			}
+		}
+
+		void GenerateCodes(Node* root)//This function will be used in main to generate all Huffman Codes
+		{
+			if (root == NULL) //if there is no root
+				return;
+
+			if (root->left == NULL && root->right == NULL)//if there is a root (only 1 character exists)
+			{
+				codes[root->character] = "0";//Assign the only character in the tree to code "0"
+				return;
+			}
+
+			GenerateCodesRecursive(root, "");//calling the func. we made to generate huffman codes.
+		}
+		string GetCode(unsigned char character)
+		{
+			return codes[character];
+		}
+
+		void DisplayCodes()
+		{
+			cout << "\nCharacter	Huffman Code\n";
+			cout << "----------------\n";
+			for (int i = 0;i < 256;i++)
+			{
+				if (codes[i] != "")
+				{
+					if (isprint(i))
+						cout << static_cast<char>(i);
+					else
+						cout << "ASCII" << i;
+
+					cout << "\t" << codes[i] << endl;
+				}
+			}
+		}
 	};
