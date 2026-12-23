@@ -3,6 +3,7 @@
 #include<iomanip>//for foramatting output
 #include<cctype>//checking if character is printable
 #include<string>//working with filenames
+#include<cstdio>
 
 using namespace std;
 
@@ -710,3 +711,5 @@ public:
 			return success;
 		}
 	};
+
+
