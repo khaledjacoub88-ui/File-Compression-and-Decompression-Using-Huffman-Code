@@ -449,7 +449,7 @@ public:
 		//Constructor
 		FileDecompressor()
 		{
-			root == NULL;
+			root = NULL;
 			totalBytes = 0;
 
 			for (int i = 0; i < 256;i++)
@@ -528,6 +528,7 @@ public:
 						return false;
 					}
 				}
+				codes[characterNumber] = code;
 
 				//store the Huffman Code
 				bool success = codFile.eof();//success = true if the end of file reached
