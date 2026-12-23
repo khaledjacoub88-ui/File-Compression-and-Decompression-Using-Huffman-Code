@@ -842,4 +842,82 @@ public:
 			return true;
 		}
 	};
-	
+
+	//2. Decompression
+	class RecursiveDecompressor
+	{
+	public:
+		bool DecompressFile(string baseName)
+		{
+			cout << "\nStarting recursive decompression" << endl;
+
+			string metaFilename = baseName + ".meta";
+			ifstream metaFile(metaFilename); //read metaFile
+			//Check the meta file is opening and have no errors
+			if (!metaFile.is_open())
+			{
+				cout << "Error opening metadata file!" << endl;
+				return false;
+			}
+
+			string originalFilename;
+			getline(metaFile, originalFilename); //Read the line in the original FileName
+			
+			int successfullRounds;
+
+			if (!(metaFile >> successfullRounds) || successfullRounds < 1 || successfullRounds>5 || originalFilename == "")
+			{
+				metaFile.close();
+
+				cout << "Invalid metadata file!" << endl;
+				return false;
+			}
+
+			metaFile.close();
+
+			string currentFile = baseName + ".r" + to_string(successfullRounds) + ".com";
+
+			for (int round = successfullRounds;round >= 1;round--)
+			{
+				cout << "\nDecompressing round" << round << endl;
+
+				string codFilename = baseName + ".r" + to_string(round) + ".cod";
+
+				string outputFilename;
+
+				if (round == 1) //Check that we have finished all the decompressed rounds 
+				{
+					outputFilename = originalFilename; //Save the originla File in an output File
+				}
+				
+				else
+				{
+					outputFilename = baseName + "temp" + to_string(round - 1); //still there is files to be decompressed
+				}
+					
+				FileDecompressor decompressor; //Main decompressor function we take an object from the main Decompressor function
+
+				//Check that the decompressor function is working and have no errors	
+				if (!decompressor.LoadCodingInformation(codFilename))
+					{
+						cout << "Error loading coding information!" << endl;
+						return false;
+					}
+					if (!decompressor.DecompressedFile(currentFile, outputFilename))
+					{
+						cout << "Error decompressing round!" << round << endl;
+						return false;
+					}
+					
+					currentFile = outputFilename; //Save the output File is to be the current file so we can use it to decompress again
+
+					cout << "Round" << round << "decompressed successfully!"<< endl;
+
+			}
+
+			cout << "\nRecursive decompression completed!" << endl;
+			cout << "Original file restored :" << originalFilename << endl; //after the decompression we have restored successfully the original file
+
+			return true;
+		}
+	};
