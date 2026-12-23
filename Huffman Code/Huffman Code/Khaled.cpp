@@ -725,3 +725,119 @@ public:
 		file.close();
 		return size;
 	}
+
+	//Bonus Task 1:
+	//1. Compression
+	class RecursiveCompressor
+	{
+	private:
+
+		const int MAX_ROUNDS = 5;//initialising no. of maximum rounds
+		//function to compress one round only
+		bool CompressOneRound(string inputFilename, string compressedFilename, string codFilename)
+		{
+			FrequencyTable table;//creating object from frequency table class
+
+			int result = table.ReadFile(inputFilename);//reading input file to calculate characters frequencies
+			
+			if (result != 1)//if there is an error in result
+			{
+				cout << "Error in reading the input file!" << endl;
+				return false;
+			}
+
+			HuffmanTree tree;//object from huffman tree class
+
+			tree.BuildTree(table);//Building tree by calling function we made before
+
+			HuffmanCodes codes;
+
+			codes.GenerateCodes(tree.GetRoot());//Generating huffman codes by starting from the root of tree
+
+			FileCompressor compressor(codes);//creating file compressor object and pass the generated huffman codes to it
+
+			return compressor.CompressFile(inputFilename, compressedFilename, codFilename, table.GetTotalBytes());//Calling CompressFile function
+		}
+
+	public:
+		bool CompressFile(string inputFilename, string baseName)//function return true if process succeed else return false
+		{
+			cout << "\nrecursive compression..." << endl;//display message
+
+			string firstCompressed = baseName + ".r1.com";//creating filename for the first compressed file
+			string firstCod = baseName + ".r1.cod";//creating coding information filename for the first round
+
+			if (!CompressOneRound(inputFilename, firstCompressed, firstCod))//if file not compressed
+			{
+				return false;
+			}
+
+			int successfulRounds = 1;//counter for successful round (started with one because the first round has already succeded)
+			string previousFile = firstCompressed;//initallising previous file to first file we compressed
+
+			for (int round = 2;round <= MAX_ROUNDS;round++)//loop over the rounds (started from 2 because we already finished first round)
+			{
+				string newCompressed = baseName + ".r" + to_string(round) + ".com";
+				string newCod = baseName + ".r" + to_string(round) + ".cod";
+
+				cout << "\nStarting round " << round << endl;
+
+				if (!CompressOneRound(previousFile, newCompressed, newCod))//if one round is not compressed
+				{
+					remove(newCompressed.c_str());//delete the unsuccessful compressed file
+					remove(newCod.c_str());//delete its coding information file
+
+					break;
+				}
+
+				long long previousSize = GetFileSize(previousFile);
+				long long newSize = GetFileSize(newCompressed);
+
+				if (previousSize < 0 || newSize < 0)
+				{
+					remove(newCompressed.c_str());
+					remove(newCod.c_str());
+
+					return false;
+				}
+
+				cout << "Previous file size: " << previousSize << endl;//printing previous file size
+				cout << "New file size: " << newSize << endl;//printing new file size
+
+				if (newSize >= previousSize)
+				{
+					cout << "File did not become smaller." << endl;
+					cout << "Stopping compression." << endl;
+
+					remove(newCompressed.c_str());
+					remove(newCod.c_str());
+
+					break;
+				}
+
+				successfulRounds++;//increase successful rounds by one
+				previousFile = newCompressed;
+
+				cout << "Round " << round
+					<< " completed successfully!" << endl;
+			}
+
+			string metaFilename = baseName + ".meta";
+			ofstream metaFile(metaFilename);
+
+			if (!metaFile.is_open())//if file is not openned
+			{
+				return false;
+			}
+
+			metaFile << inputFilename << endl;//writes the original filename into the metadata file.
+			metaFile << successfulRounds << endl;//writes the number of successful compression rounds into the metadata file.
+
+			metaFile.close();//close file
+
+			cout << "\nRecursive Compression Completed!" << endl;
+			cout << "successful rounds: " << successfulRounds << endl;
+
+			return true;
+		}
+	};
