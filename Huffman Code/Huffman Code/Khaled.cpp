@@ -473,5 +473,137 @@ public:
 			delete node;
 		}
 
+		//Function to Load Huffman Coding info. from .cod file and build the decoding tree
+		bool LoadCodingInformation(string codFilename)
+		{
+
+			ifstream codFile(codFilename);//Open .cod file
+
+			if (!codFile.is_open())//if file is not openned
+			{
+				cout << "Error while openning .cod file" << endl;
+				return false;
+			}
+
+			//Clear previous information
+			for (int i = 0; i < 256;i++)
+			{
+				codes[i] = "";
+			}
+			totalBytes = 0;
+
+			//Reading Original file size
+			if(!(codFile >> totalBytes) || totalBytes < 0)
+			{
+				codFile.close();
+				return false;
+			}
+
+			//Read characcter numbers and Huffman Codes
+			int characterNumber;
+			string code;
+
+			while (codFile >> characterNumber >> code)
+			{
+				//checking if charcter number is valid
+				if (characterNumber < 0 || characterNumber > 255)
+				{
+					codFile.close();
+					return false;
+				}
+
+				//checking if character already has a code
+				if (codes[characterNumber] != "")
+				{
+					codFile.close();
+					return false;
+				}
+
+				//cheacking that code contains only 0 and 1
+				for (int i = 0;i < code.length();i++)
+				{
+					if (code[i] != '0' && code[i] != '1')
+					{
+						codFile.close();
+						return false;
+					}
+				}
+
+				//store the Huffman Code
+				bool success = codFile.eof();//success = true if the end of file reached
+
+				codFile.close();
+
+				if (!success)
+					return false;
+
+				//Build the Decoding tree
+				return BuildDecodingTree();
+			}
+		}
+
+		//Buid the decoding tree
+		bool BuildDecodingTree()
+		{
+			DeleteTree(root);
+			root = new DecodingNode();
+
+			bool foundCode = false;
+
+			for (int i = 0;i < 256;i++)
+			{
+				if (codes[i] == "")// check if the code is empty
+					continue;
+
+				foundCode = true;
+
+				DecodingNode* current = root;
+
+				for (int j = 0; j < codes[i].length(); j++)// check every byte itself
+				{
+					if (current->isLeaf)//check that it is last leaf and nothing after it
+					{
+						DeleteTree(root);
+						root = NULL;
+						return false;
+					}
+
+					if (codes[i][j] == '0')// check if that code is 0 so it cant move right agian
+					{
+						if (current->left == NULL)
+						{
+							current->left = new DecodingNode();
+						}
+						current = current->left;
+					}
+					else
+					{
+						if (current->right == NULL)// check if that code is 0 so it cant move left agian
+						{
+							current->right = new DecodingNode();
+						}
+						current = current->right;
+					}
+				}
+
+				if (current->isLeaf || current->left != NULL || current->right != NULL)//check if that is the end of tree so no huffman can be after other huffman
+				{
+					DeleteTree(root);
+					root = NULL;
+					return false;
+				}
+				current->character = static_cast<unsigned char>(i);
+				current->isLeaf = true;
+			}
+
+			if (!foundCode)//check if the file is found
+			{
+				DeleteTree(root);
+				root = NULL;
+				return totalBytes == 0;
+			}
+			return true;
+		}
+
 
 	};
