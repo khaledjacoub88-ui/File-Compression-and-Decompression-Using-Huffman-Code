@@ -712,4 +712,18 @@ public:
 		}
 	};
 
+	//Function to Get File Size
+	static long long GetFileSize(string filename)
+	{
+		ifstream file(filename, ios::binary);//open the file and read
+
+		if (!file.is_open())//if file not openned
+			return -1;
+
+		file.seekg(0, ios::end);//seekg: moves the reading poisition to the end of file and we used 0 bec it move 0 positions from end of file
+
+		long long size = file.tellg();//tellg used to tell us the current reading position
+		file.close();
+		return size;
+	}
 
