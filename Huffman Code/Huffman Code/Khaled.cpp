@@ -865,7 +865,7 @@ public:
 			
 			int successfullRounds;
 
-			if (!(metaFile >> successfullRounds) || successfullRounds < 1 || successfullRounds>5 || originalFilename == "")
+			if (!(metaFile >> successfullRounds) || successfullRounds < 1 || successfullRounds >5 || originalFilename == "")
 			{
 				metaFile.close();
 
@@ -875,19 +875,19 @@ public:
 
 			metaFile.close();
 
-			string currentFile = baseName + ".r" + to_string(successfullRounds) + ".com";
+			string currentFile = baseName + ".r" + to_string(successfullRounds) + ".com"; // .com -> sucsessful rounds
 
-			for (int round = successfullRounds;round >= 1;round--)
+			for (int round = successfullRounds; round >= 1; round--)
 			{
 				cout << "\nDecompressing round" << round << endl;
 
-				string codFilename = baseName + ".r" + to_string(round) + ".cod";
+				string codFilename = baseName + ".r" + to_string(round) + ".cod"; // .cod-> rounds
 
 				string outputFilename;
 
 				if (round == 1) //Check that we have finished all the decompressed rounds 
 				{
-					outputFilename = originalFilename; //Save the originla File in an output File
+					outputFilename = originalFilename; //Save the original File in an output File
 				}
 				
 				else
@@ -903,15 +903,18 @@ public:
 						cout << "Error loading coding information!" << endl;
 						return false;
 					}
-					if (!decompressor.DecompressedFile(currentFile, outputFilename))
+					
+				if (!decompressor.DecompressedFile(currentFile, outputFilename))
 					{
 						cout << "Error decompressing round!" << round << endl;
 						return false;
 					}
 					
-					currentFile = outputFilename; //Save the output File is to be the current file so we can use it to decompress again
+					
+				currentFile = outputFilename; //Save the output File is to be the current file so we can use it to decompress again
 
-					cout << "Round" << round << "decompressed successfully!"<< endl;
+					
+				cout << "Round" << round << "decompressed successfully!"<< endl;
 
 			}
 
@@ -921,3 +924,5 @@ public:
 			return true;
 		}
 	};
+
+	int
