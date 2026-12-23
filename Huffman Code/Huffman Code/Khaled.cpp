@@ -842,4 +842,3 @@ public:
 			return true;
 		}
 	};
-	
