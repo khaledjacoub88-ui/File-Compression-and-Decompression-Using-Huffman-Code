@@ -605,5 +605,107 @@ public:
 			return true;
 		}
 
+		//Decompress the compressed file
+		bool DecompressedFile(string compressedFilename, string outputFilename)
+		{
+			if (totalBytes == 0)
+			{
+				ofstream emptyOutput(outputFilename, ios::binary);// check on write the output 
 
+				if (!emptyOutput.is_open())
+					return false;
+
+				emptyOutput.close();
+				return true;
+			}
+
+			if (root == NULL)
+				return false;
+
+			if (root->isLeaf)
+			{
+				cout << "Invalid decoding tree" << endl;
+				return false;
+			}
+
+			ifstream input(compressedFilename, ios::binary);
+			ofstream output(outputFilename, ios::binary);
+
+			if (!input.is_open() || !output.is_open())//check on one file if any file have problem we will close all the files even if it is working
+			{
+				cout << "Error openening files" << endl;
+
+				if (input.is_open())
+					input.close();
+				if (output.is_open())
+					output.close();
+
+				return false;
+			}
+
+			DecodingNode* current = root;
+			long long decodedBytes = 0;
+			char ch;
+
+			while (decodedBytes < totalBytes && input.get(ch))//While loop stops when the file is all read as the decodedBytes =totalBytes
+			{
+				unsigned char byte = static_cast<unsigned char>(ch);
+
+				//Read all 8 bits and shifting right from MSF
+				for (int i = 7; i >= 0;i--)//reversing the for loop as we decompress from dwon to up
+				{
+					if (decodedBytes >= totalBytes)
+						break;
+
+					int bit = (byte >> i) & 1; //shift right and check weather it is 0 or 1
+					
+					if (bit == 0)
+					{
+						current = current->left;
+					}
+					else
+					{
+						current = current->right;
+					}
+
+					if (current == NULL) //check weather the it has reached the end of tree
+					{
+						input.close();
+						output.close();
+						return false;
+					}
+				}
+
+				//A complete character was found
+				if (current->isLeaf)
+				{
+					output.put(static_cast<char> (current->character));
+					decodedBytes++;
+					current = root;
+				}
+			}
+
+			bool success = true; //return success and check it
+			if (decodedBytes != totalBytes)
+			{
+				success = false;
+			}
+			if (current != root)
+			{
+				success = false;
+			}
+			if (input.bad())
+			{
+				success = false;
+			}
+			if (!output.good())
+			{
+				success = false;
+			}
+
+			input.close();
+			output.close();
+
+			return success;
+		}
 	};
