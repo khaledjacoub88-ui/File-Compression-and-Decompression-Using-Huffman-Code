@@ -958,5 +958,43 @@ public:
 			}
 			cout << "Compressed Successfully!" << endl;
 		}
-		return 0;
+
+		else if (operation == "-d")
+		{
+			FileDecompressor decompressor; // creating object called decompressor by calling this class
+
+			if (!decompressor.LoadCodingInformation(filename + ".cod"))
+			{
+				cout << "Could not load coding information!" << endl;
+				return 1;
+			}
+
+			if (!decompressor.DecompressedFile(filename + ".com", filename))
+			{
+				cout << "Decompression failed!" << endl;
+				return 1; //stop the program
+			}
+
+			cout << "Decompression successful!" << endl;
+		}
+
+		else if (operation == "-rc")
+		{
+			RecursiveCompressor compressor;
+
+			if (!compressor.CompressFile(filename, filename))
+			{
+				cout << "RecursiveCompression failed" << endl;
+				return 1;
+			}
+
+			cout << "RecursiveCompression successful!" << endl;
+
+		}
+		else
+		{
+			cout << "Unknown operation!" << endl;
+			return 1;
+		}
+		return 0; // means the code runs successfully
 	}
