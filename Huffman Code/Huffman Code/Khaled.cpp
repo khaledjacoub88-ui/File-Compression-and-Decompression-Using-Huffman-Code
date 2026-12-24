@@ -2,7 +2,7 @@
 Usage of AI:
 We used chat gpt to explain each function and the structure of the code, and guide us through its implementation, and provide line by line explanation.
 and after understanding each function, we write it with our own hands and make sure that we understand it and compare it to the AI code.
-if we had any mistake we go back to AI.
+if we had any mistake we go back to AI and in the main function we know that we must call every function and make object from that class. 
 */
 
 #include<iostream>//for input and output
