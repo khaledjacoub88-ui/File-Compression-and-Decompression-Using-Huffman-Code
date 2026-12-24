@@ -919,89 +919,66 @@ public:
 	};
 
 	//main function
-	int main(int argc, char* argv[])//argv store values, argc store number of values entered
+	int main()
 	{
-		if (argc != 3)//if values entered less that 3 values
-		{
-			cout << "Invalid arguments!" << endl;
-			cout << "Use: Application.exe -c filename" << endl;
-			cout << "Or: Application.exe -d filename" << endl;
-			cout << "Or: Application.exe -rc filename" << endl;
-			cout << "Or: Application.exe -rd filename" << endl;
-			return 1;//stop the program
-		}
+		string operation;
+		string filename;
 
-		string operation = argv[1];//operation -> -c,-d,-rc,-rd
-		string filename = argv[2];// for ex: test.txt
+		cout << "-c" << endl;
+		cout << "-d" << endl;
+		cout << "-rc" << endl;
+		cout << "-rd" << endl;
+
+		cout << "\nEnter operation";
+		
+		cin >> operation;
+		cin.ignore(10000, '\n');
+
+		cout << "Enter file name";
+		getline(cin, filename);
 
 		if (operation == "-c")
 		{
-			FrequencyTable table;//creating object called table by calling this class 
-			table.ReadFile(filename);//reading table content
+			FrequencyTable table;
+			int result = table.ReadFile(filename);
 
-			HuffmanTree tree;//creating object called tree by calling this class
-			tree.BuildTree(table);//building huffman tree
+			if (result != 1)
+			{
+				cout << "Error reading input file" << endl;
+				return 1;
+			}
 
-			HuffmanCodes codes;//creating object called codes by calling this class
-			codes.GenerateCodes(tree.GetRoot());//Generating huffman codes
+			HuffmanTree tree;
+			tree.BuildTree(table);
 
-			FileCompressor compressor(codes);////creating object called compressor by calling this class
-			
+			HuffmanCodes codes;
+			codes.GenerateCodes(tree.GetRoot());
+
+			FileCompressor compressor(codes);
+
 			if (!compressor.CompressFile(filename, filename + ".com", filename + ".cod", table.GetTotalBytes()))
 			{
-				cout << "Compression failed!" << endl;
-				return 1;//stop the program
+				cout << "Compressed successfully!" << endl;
 			}
-			cout << "Compressed Successfully!" << endl;
 		}
 
-		else if (operation == "-d")
-		{
-			FileDecompressor decompressor; //creating object called decompressor by calling this class
-
-			if (!decompressor.LoadCodingInformation(filename + ".cod"))
-			{
-				cout << "Could not load coding information!" << endl;
-				return 1;
-			}
-
-			if (!decompressor.DecompressedFile(filename + ".com", filename))
-			{
-				cout << "Decompression failed" << endl;
-				return 1;
-			}
-
-			cout << "Decompression successfull!" << endl;
-		}
-
-		else if (operation == "-rc")
-		{
-			RecursiveCompressor compressor; //creating object called compressor by calling this class
-			if (!compressor.CompressFile(filename, filename))
-			{
-				cout << "Recursive compression failed!" << endl;
-				return 1;
-			}
-
-			cout << "Recursive compression successful!" << endl;
-		}
-		else if (operation == "-rd")
+		else if (operation =="-rd")
 		{
 			RecursiveDecompressor decompressor;
 
 			if (!decompressor.DecompressFile(filename))
 			{
 				cout << "Recursive decompression failed!" << endl;
-				return 1;//stop the program
+				return 1;
 			}
-			cout << "Recursive decompression successful!" << endl;
+
+			cout << "Recursive decompression seccessful!" << endl;
 		}
 		
 		else
 		{
 			cout << "Unknown operation!" << endl;
-			return 1;
 		}
 
-		return 0; //The code runs successfully
+		return 0;
 	}
