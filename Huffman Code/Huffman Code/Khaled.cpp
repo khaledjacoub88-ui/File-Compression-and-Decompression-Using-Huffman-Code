@@ -925,4 +925,80 @@ public:
 		}
 	};
 
-	int
+	//main function
+	int main(int argc, char* argv[])//argv store values, argc store number of values entered
+	{
+		if (argc != 3)//if values entered less that 3 values
+		{
+			cout << "Invalid arguments!" << endl;
+			cout << "Use: Application.exe -c filename" << endl;
+			cout << "Or: Application.exe -d filename" << endl;
+			cout << "Or: Application.exe -rc filename" << endl;
+			cout << "Or: Application.exe -rd filename" << endl;
+			return 1;//stop the program
+		}
+
+		string operation = argv[1];//operation -> -c,-d,-rc,-rd
+		string filename = argv[2];// for ex: test.txt
+
+		if (operation == "-c")
+		{
+			FrequencyTable table;//creating object called table by calling this class 
+			table.ReadFile(filename);//reading table content
+
+			HuffmanTree tree;//creating object called tree by calling this class
+			tree.BuildTree(table);//building huffman tree
+
+			HuffmanCodes codes;//creating object called codes by calling this class
+			codes.GenerateCodes(tree.GetRoot());//Generating huffman codes
+
+			FileCompressor compressor(codes);////creating object called compressor by calling this class
+			
+			if (!compressor.CompressFile(filename, filename + ".com", filename + ".cod", table.GetTotalBytes()))
+			{
+				cout << "Compression failed!" << endl;
+				return 1;//stop the program
+			}
+			cout << "Compressed Successfully!" << endl;
+		}
+
+		else if (operation == "-d")
+		{
+			FileDecompressor decompressor;
+
+			if (!decompressor.LoadCodingInformation(filename + ".cod"))
+			{
+				cout << "Could not load coding information!" << endl;
+				return 1;
+			}
+
+			if (!decompressor.DecompressedFile(filename + ".com", filename))
+			{
+				cout << "Decompression failed" << endl;
+				return 1;
+			}
+
+			cout << "Decompression successfull!" << endl;
+		}
+
+		else if (operation == "rc")
+		{
+			RecursiveCompressor compressor;
+			if (!compressor.CompressFile(filename, filename))
+			{
+				cout << "Recursive compression failed!" << endl;
+				return 1;
+			}
+
+			cout << "Recursive compression successful!" << endl;
+		}
+		
+
+		else
+		{
+			cout << "Unknown operation!" << endl;
+			return 1;
+		}
+
+		return 0;
+	}
