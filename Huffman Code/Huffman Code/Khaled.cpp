@@ -865,7 +865,7 @@ public:
 			
 			int successfullRounds;
 
-			if (!(metaFile >> successfullRounds) || successfullRounds < 1 || successfullRounds>5 || originalFilename == "")
+			if (!(metaFile >> successfullRounds) || successfullRounds < 1 || successfullRounds >5 || originalFilename == "")
 			{
 				metaFile.close();
 
@@ -875,19 +875,19 @@ public:
 
 			metaFile.close();
 
-			string currentFile = baseName + ".r" + to_string(successfullRounds) + ".com";
+			string currentFile = baseName + ".r" + to_string(successfullRounds) + ".com"; // .com -> sucsessful rounds
 
-			for (int round = successfullRounds;round >= 1;round--)
+			for (int round = successfullRounds; round >= 1; round--)
 			{
 				cout << "\nDecompressing round" << round << endl;
 
-				string codFilename = baseName + ".r" + to_string(round) + ".cod";
+				string codFilename = baseName + ".r" + to_string(round) + ".cod"; // .cod-> rounds
 
 				string outputFilename;
 
 				if (round == 1) //Check that we have finished all the decompressed rounds 
 				{
-					outputFilename = originalFilename; //Save the originla File in an output File
+					outputFilename = originalFilename; //Save the original File in an output File
 				}
 				
 				else
@@ -903,15 +903,18 @@ public:
 						cout << "Error loading coding information!" << endl;
 						return false;
 					}
-					if (!decompressor.DecompressedFile(currentFile, outputFilename))
+					
+				if (!decompressor.DecompressedFile(currentFile, outputFilename))
 					{
 						cout << "Error decompressing round!" << round << endl;
 						return false;
 					}
 					
-					currentFile = outputFilename; //Save the output File is to be the current file so we can use it to decompress again
+					
+				currentFile = outputFilename; //Save the output File is to be the current file so we can use it to decompress again
 
-					cout << "Round" << round << "decompressed successfully!"<< endl;
+					
+				cout << "Round" << round << "decompressed successfully!"<< endl;
 
 			}
 
@@ -961,7 +964,7 @@ public:
 
 		else if (operation == "-d")
 		{
-			FileDecompressor decompressor; // creating object called decompressor by calling this class
+			FileDecompressor decompressor; //creating object called decompressor by calling this class
 
 			if (!decompressor.LoadCodingInformation(filename + ".cod"))
 			{
@@ -971,30 +974,31 @@ public:
 
 			if (!decompressor.DecompressedFile(filename + ".com", filename))
 			{
-				cout << "Decompression failed!" << endl;
-				return 1; //stop the program
+				cout << "Decompression failed" << endl;
+				return 1;
 			}
 
-			cout << "Decompression successful!" << endl;
+			cout << "Decompression successfull!" << endl;
 		}
 
 		else if (operation == "-rc")
 		{
-			RecursiveCompressor compressor;
-
+			RecursiveCompressor compressor; //creating object called compressor by calling this class
 			if (!compressor.CompressFile(filename, filename))
 			{
-				cout << "RecursiveCompression failed" << endl;
+				cout << "Recursive compression failed!" << endl;
 				return 1;
 			}
 
-			cout << "RecursiveCompression successful!" << endl;
-
+			cout << "Recursive compression successful!" << endl;
 		}
+		
+
 		else
 		{
 			cout << "Unknown operation!" << endl;
 			return 1;
 		}
-		return 0; // means the code runs successfully
+
+		return 0; //The code runs successfully
 	}
