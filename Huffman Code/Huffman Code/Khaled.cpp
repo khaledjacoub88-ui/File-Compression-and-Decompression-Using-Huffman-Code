@@ -1,3 +1,10 @@
+/*
+Usage of AI:
+We used chat gpt to explain each function and the structure of the code, and guide us through its implementation, and provide line by line explanation.
+and after understanding each function, we write it with our own hands and make sure that we understand it and compare it to the AI code.
+if we had any mistake we go back to AI.
+*/
+
 #include<iostream>//for input and output
 #include<fstream>//for openning and reading files
 #include<iomanip>//for foramatting output
@@ -960,6 +967,32 @@ public:
 			{
 				cout << "Compressed successfully!" << endl;
 			}
+		}
+		else if (operation == "-d")
+		{
+			FileDecompressor decompressor;
+			if (!decompressor.LoadCodingInformation(filename + ".cod"))
+			{
+				cout << "Could not load coding inforamtion!" << endl;
+				return 1;
+			}
+			if (!decompressor.DecompressedFile(filename + ".com", filename))
+			{
+				cout << "Decompression failed!" << endl;
+				return 1;
+			}
+			cout << "Decompression successful!" << endl;
+		}
+		else if (operation == "-rc")
+		{
+			RecursiveCompressor compressor;
+
+			if (!compressor.CompressFile(filename, filename))
+			{
+				cout << "Recursive compression failed!" << endl;
+				return 1;
+			}
+			cout << "recursive compression successful!" << endl;
 		}
 
 		else if (operation =="-rd")
