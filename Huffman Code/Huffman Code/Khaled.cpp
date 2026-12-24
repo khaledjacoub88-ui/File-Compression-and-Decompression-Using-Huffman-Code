@@ -992,8 +992,6 @@ public:
 
 			cout << "Recursive compression successful!" << endl;
 		}
-		
-
 		else
 		{
 			cout << "Unknown operation!" << endl;
