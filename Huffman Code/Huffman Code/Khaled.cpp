@@ -992,8 +992,18 @@ public:
 
 			cout << "Recursive compression successful!" << endl;
 		}
-		
+		else if (operation == "-rd")
+		{
+			RecursiveDecompressor decompressor;
 
+			if (!decompressor.DecompressFile(filename))
+			{
+				cout << "Recursive decompression failed!" << endl;
+				return 1;//stop the program
+			}
+			cout << "Recursive decompression successful!" << endl;
+		}
+		
 		else
 		{
 			cout << "Unknown operation!" << endl;
