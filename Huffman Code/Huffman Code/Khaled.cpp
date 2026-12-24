@@ -85,7 +85,6 @@ public:
 	}
 };
 
-
 	struct Node
 	{
 		unsigned char character; // make sure all positive
@@ -107,7 +106,6 @@ public:
 			active = true; // Can be combined
 		}
 	};
-
 
 	class HuffmanTree
 	{
@@ -415,7 +413,6 @@ public:
 		}	
 	};
 
-
 	struct DecodingNode
 	{
 		unsigned char character;
@@ -528,20 +525,18 @@ public:
 						codFile.close();
 						return false;
 					}
+
+					codes[characterNumber] = code;
 				}
-				codes[characterNumber] = code;
-
-				//store the Huffman Code
-				bool success = codFile.eof();//success = true if the end of file reached
-
-				codFile.close();
-
-				if (!success)
-					return false;
-
-				//Build the Decoding tree
-				return BuildDecodingTree();
 			}
+			
+			//store the Huffman Code
+			bool success = codFile.eof();
+			codFile.close();
+			if (!success) //success = true if the end of file reached
+				return false;
+			//Build the Decoding tree
+			return BuildDecodingTree();
 		}
 
 		//Buid the decoding tree
@@ -676,14 +671,12 @@ public:
 						output.close();
 						return false;
 					}
-				}
-
-				//A complete character was found
-				if (current->isLeaf)
-				{
-					output.put(static_cast<char> (current->character));
-					decodedBytes++;
-					current = root;
+					if (current->isLeaf)
+					{
+						output.put(static_cast<char>(current->character));
+						decodedBytes++;
+						current = root;
+					}
 				}
 			}
 
@@ -992,6 +985,18 @@ public:
 
 			cout << "Recursive compression successful!" << endl;
 		}
+		else if (operation == "-rd")
+		{
+			RecursiveDecompressor decompressor;
+
+			if (!decompressor.DecompressFile(filename))
+			{
+				cout << "Recursive decompression failed!" << endl;
+				return 1;//stop the program
+			}
+			cout << "Recursive decompression successful!" << endl;
+		}
+		
 		else
 		{
 			cout << "Unknown operation!" << endl;
